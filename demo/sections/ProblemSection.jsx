@@ -1,6 +1,15 @@
 import React from 'react';
+import {
+  PieChart, Pie, Cell, BarChart, Bar, ScatterChart, Scatter,
+  AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
+  ResponsiveContainer, Legend
+} from 'recharts';
 import { ChapterMarker, CodeSnippet, InsightBox, Dropdown } from '../components';
-import { codeSnippets, cellReferences } from '../data';
+import { User, Package, Star } from 'lucide-react';
+import {
+  codeSnippets, cellReferences, dataSplits, errorByRating,
+  predVsActual, residualHistograms
+} from '../data';
 
 const ProblemSection = () => (
   <div className="py-16 px-6" style={{ background: 'linear-gradient(180deg, #fafaf9 0%, #f5f5f4 100%)' }}>
@@ -22,17 +31,23 @@ const ProblemSection = () => (
           </p>
           <div className="grid md:grid-cols-3 gap-4 text-center">
             <div className="p-4 bg-emerald-50 rounded-lg">
-              <div className="text-3xl mb-2">👤</div>
+              <div className="mb-2 flex justify-center">
+                <User className="w-8 h-8 text-emerald-600" />
+              </div>
               <div className="font-medium text-stone-800">User ID</div>
               <div className="text-sm text-stone-500">Who is rating?</div>
             </div>
             <div className="p-4 bg-blue-50 rounded-lg">
-              <div className="text-3xl mb-2">📦</div>
+              <div className="mb-2 flex justify-center">
+                <Package className="w-8 h-8 text-blue-600" />
+              </div>
               <div className="font-medium text-stone-800">Product ID</div>
               <div className="text-sm text-stone-500">What are they rating?</div>
             </div>
             <div className="p-4 bg-amber-50 rounded-lg">
-              <div className="text-3xl mb-2">⭐</div>
+              <div className="mb-2 flex justify-center">
+                <Star className="w-8 h-8 text-amber-500" />
+              </div>
               <div className="font-medium text-stone-800">Predicted Rating</div>
               <div className="text-sm text-stone-500">1.0 to 5.0 stars</div>
             </div>
@@ -167,40 +182,102 @@ const ProblemSection = () => (
           <div className="grid md:grid-cols-2 gap-4">
             <div className="p-4 border border-stone-200 rounded-lg">
               <div className="font-semibold text-stone-800 mb-2">Train/Val/Test Split</div>
-              <div className="text-sm text-stone-600">
+              <div className="text-sm text-stone-600 mb-3">
                 70% train / 15% validation / 15% test split ensures we evaluate on truly unseen data.
                 Validation set used for hyperparameter tuning and early stopping.
+              </div>
+              <div className="h-40">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={[
+                        { name: 'Train', value: dataSplits.train.pct, count: dataSplits.train.count },
+                        { name: 'Validation', value: dataSplits.val.pct, count: dataSplits.val.count },
+                        { name: 'Test', value: dataSplits.test.pct, count: dataSplits.test.count },
+                      ]}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={30}
+                      outerRadius={55}
+                      paddingAngle={2}
+                      dataKey="value"
+                      label={({ name, value }) => `${name} ${value}%`}
+                      labelLine={false}
+                    >
+                      <Cell fill="#10b981" />
+                      <Cell fill="#f59e0b" />
+                      <Cell fill="#3b82f6" />
+                    </Pie>
+                    <Tooltip formatter={(value, name, props) => [`${props.payload.count.toLocaleString()} reviews (${value}%)`, name]} />
+                  </PieChart>
+                </ResponsiveContainer>
               </div>
             </div>
 
             <div className="p-4 border border-stone-200 rounded-lg">
               <div className="font-semibold text-stone-800 mb-2">Error Distribution by Rating</div>
-              <div className="text-sm text-stone-600">
-                We analyze prediction errors across different rating levels to ensure the model
-                doesn't systematically over/under-predict for certain ratings.
+              <div className="text-sm text-stone-600 mb-3">
+                MAE varies significantly by rating level — lower for ratings with more training samples.
+              </div>
+              <div className="h-40">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={errorByRating} margin={{ top: 5, right: 5, left: -15, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e5e5" />
+                    <XAxis dataKey="rating" tick={{ fontSize: 11 }} />
+                    <YAxis tick={{ fontSize: 11 }} label={{ value: 'MAE', angle: -90, position: 'insideLeft', fontSize: 10 }} />
+                    <Tooltip
+                      formatter={(value, name, props) => [value.toFixed(3), 'MAE']}
+                      labelFormatter={(v, payload) => payload?.[0] ? `${v} (n=${payload[0].payload.count.toLocaleString()})` : v}
+                    />
+                    <Bar dataKey="xgbMean" name="XGB Ensemble" fill="#10b981" radius={[2, 2, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
               </div>
             </div>
 
             <div className="p-4 border border-stone-200 rounded-lg">
               <div className="font-semibold text-stone-800 mb-2">Predicted vs. Actual Scatter</div>
-              <div className="text-sm text-stone-600">
+              <div className="text-sm text-stone-600 mb-3">
                 Visual inspection of prediction alignment. Points along the diagonal indicate
                 accurate predictions; spread indicates uncertainty.
+              </div>
+              <div className="h-40">
+                <ResponsiveContainer width="100%" height="100%">
+                  <ScatterChart margin={{ top: 5, right: 5, left: -15, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e5e5" />
+                    <XAxis type="number" dataKey="actual" name="Actual" domain={[1, 5]} tick={{ fontSize: 10 }} label={{ value: 'Actual', position: 'bottom', fontSize: 10, offset: -5 }} />
+                    <YAxis type="number" dataKey="xgbPred" name="Predicted" domain={[1, 5]} tick={{ fontSize: 10 }} label={{ value: 'Predicted', angle: -90, position: 'insideLeft', fontSize: 10 }} />
+                    <Tooltip cursor={{ strokeDasharray: '3 3' }} formatter={(value) => value.toFixed(2)} />
+                    <Scatter name="Predictions" data={predVsActual.slice(0, 200)} fill="#10b981" fillOpacity={0.5} r={2} />
+                  </ScatterChart>
+                </ResponsiveContainer>
               </div>
             </div>
 
             <div className="p-4 border border-stone-200 rounded-lg">
               <div className="font-semibold text-stone-800 mb-2">Residual Analysis</div>
-              <div className="text-sm text-stone-600">
+              <div className="text-sm text-stone-600 mb-3">
                 Check that residuals (errors) are roughly normally distributed and don't show
                 systematic patterns that would indicate model bias.
+              </div>
+              <div className="h-40">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={residualHistograms.neural_svd} margin={{ top: 5, right: 5, left: -15, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e5e5" />
+                    <XAxis dataKey="x" tick={{ fontSize: 9 }} tickFormatter={(v) => v.toFixed(1)} />
+                    <YAxis tick={{ fontSize: 10 }} />
+                    <Tooltip formatter={(value) => [value.toFixed(4), 'Density']} labelFormatter={(v) => `Residual: ${v.toFixed(2)}`} />
+                    <Area type="monotone" dataKey="y" stroke="#10b981" fill="#10b981" fillOpacity={0.3} />
+                  </AreaChart>
+                </ResponsiveContainer>
               </div>
             </div>
           </div>
 
           <InsightBox type="discovery">
-            Our models perform best on mid-range ratings (3-4 stars) and show slightly higher error
-            on extreme ratings (1 and 5 stars), which is expected given the class imbalance in the data.
+            <strong>Class imbalance matters:</strong> Our XGB model achieves MAE of just 0.17 on 5★ ratings
+            (n=15,864) but 0.59 on 1★ ratings (n=1,945). Models learn better where data is abundant —
+            a 3.5× error difference driven by 8× sample size difference.
           </InsightBox>
         </div>
       </div>

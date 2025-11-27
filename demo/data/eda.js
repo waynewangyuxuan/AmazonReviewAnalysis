@@ -65,6 +65,3 @@ export const reviewCountBins = {
 
 // User experience vs rating from real data
 export const userExperienceVsRating = presentationData.userExperienceVsRating;
-
-// Product popularity bins from real data
-export const productPopularityBins = presentationData.productPopularityBins;

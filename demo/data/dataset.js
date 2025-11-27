@@ -36,8 +36,5 @@ export const yearlyTrends = presentationData.yearlyTrends.map(d => ({
 // User behavior data from real data
 export const userBehaviorData = presentationData.userBehaviorData;
 
-// User experience vs rating from real data
-export const userExperienceVsRating = presentationData.userExperienceVsRating;
-
 // Product popularity bins from real data
 export const productPopularityBins = presentationData.productPopularityBins;

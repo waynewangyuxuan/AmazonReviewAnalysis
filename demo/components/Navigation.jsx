@@ -1,6 +1,6 @@
 import React from 'react';
 
-const NAV_ITEMS = ['Cover', 'Task', 'Data', 'EDA', 'Models', 'Results', 'Conclusion'];
+const NAV_ITEMS = ['Cover', 'Task', 'Related', 'Data', 'Models', 'Results'];
 
 const Navigation = ({ currentSection, onNavigate, totalSections }) => {
   if (currentSection === 0) return null;

@@ -3,21 +3,19 @@ import { Navigation } from './components';
 import {
   CoverSection,
   ProblemSection,
+  RelatedWorkSection,
   DataSection,
-  EDASection,
   ModelsSection,
   ResultsSection,
-  ConclusionSection,
 } from './sections';
 
 const SECTIONS = [
   { id: 'cover', Component: CoverSection },
   { id: 'problem', Component: ProblemSection },
+  { id: 'related', Component: RelatedWorkSection },
   { id: 'data', Component: DataSection },
-  { id: 'eda', Component: EDASection },
   { id: 'models', Component: ModelsSection },
   { id: 'results', Component: ResultsSection },
-  { id: 'conclusion', Component: ConclusionSection },
 ];
 
 export default function App() {
