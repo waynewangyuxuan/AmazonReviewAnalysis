@@ -1,0 +1,282 @@
+{
+  "experiment_info": {
+    "dataset": "Amazon Fine Food Reviews (5-core)",
+    "n_reviews": 174190,
+    "n_users": 17642,
+    "n_items": 5000,
+    "train_size": 121933,
+    "val_size": 26128,
+    "test_size": 26129,
+    "timestamp": "2025-11-27T00:03:01.737676"
+  },
+  "final_leaderboard": {
+    "Ensemble (XGB + DNN)": {
+      "test_rmse": 0.5408,
+      "improvement_pct": 50.18
+    },
+    "XGBoost Hybrid": {
+      "test_rmse": 0.5619,
+      "improvement_pct": 48.24
+    },
+    "End-to-End DNN (Basic)": {
+      "test_rmse": 0.6061,
+      "improvement_pct": 44.17
+    },
+    "End-to-End DNN (Tuned)": {
+      "test_rmse": 0.6066,
+      "improvement_pct": 44.13
+    },
+    "Linear Hybrid": {
+      "test_rmse": 0.6294,
+      "improvement_pct": 42.03
+    },
+    "Neural SVD": {
+      "test_rmse": 0.6793,
+      "improvement_pct": 37.43
+    },
+    "Neural FM": {
+      "test_rmse": 0.6813,
+      "improvement_pct": 37.24
+    },
+    "Content-Only Baseline": {
+      "test_rmse": 1.0857,
+      "improvement_pct": 0.0
+    }
+  },
+  "detailed_results": {
+    "Content-Only Baseline": {
+      "type": "Linear Regression",
+      "features": [
+        "sentiment",
+        "days_active",
+        "log_length"
+      ],
+      "test_rmse": 1.0857
+    },
+    "Neural SVD": {
+      "type": "Matrix Factorization",
+      "architecture": {
+        "embedding_dim": 50,
+        "n_users": 17642,
+        "n_items": 5000
+      },
+      "test_rmse": 0.6793,
+      "train_history": [
+        1.1764,
+        0.8958,
+        0.7049,
+        0.6418,
+        0.6097,
+        0.5903,
+        0.5763,
+        0.5682,
+        0.5614,
+        0.5572,
+        0.553,
+        0.551,
+        0.549,
+        0.5471,
+        0.5448,
+        0.5445,
+        0.5422,
+        0.5425,
+        0.5411,
+        0.5402
+      ],
+      "val_history": [
+        1.0718,
+        0.8013,
+        0.7236,
+        0.6985,
+        0.6901,
+        0.6825,
+        0.679,
+        0.6754,
+        0.6738,
+        0.6739,
+        0.6717,
+        0.6711,
+        0.6705,
+        0.669,
+        0.6682,
+        0.668,
+        0.6693,
+        0.6666,
+        0.6671,
+        0.6665
+      ],
+      "best_epoch": 20,
+      "best_val_rmse": 0.6665
+    },
+    "Linear Hybrid": {
+      "type": "Linear Regression (Meta-Model)",
+      "features": [
+        "SVD_Prediction",
+        "Sentiment",
+        "Days_Active",
+        "Log_Length"
+      ],
+      "coefficients": {
+        "SVD_Prediction": 1.2207,
+        "Sentiment": 0.0811,
+        "Days_Active": -0.0025,
+        "Log_Length": -0.015
+      },
+      "intercept": -0.9351,
+      "test_rmse": 0.6294
+    },
+    "XGBoost Hybrid": {
+      "type": "XGBoost (Meta-Model)",
+      "test_rmse": 0.5619,
+      "feature_importance": {
+        "SVD_Prediction": 0.8427,
+        "Sentiment": 0.0937,
+        "Days_Active": 0.0268,
+        "Log_Length": 0.0368
+      },
+      "best_params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.2,
+        "max_depth": 7,
+        "n_estimators": 500,
+        "subsample": 0.8
+      }
+    },
+    "End-to-End DNN (Basic)": {
+      "type": "Neural Hybrid",
+      "test_rmse": 0.6061,
+      "train_history": [
+        2.3072,
+        0.8213,
+        0.7486,
+        0.7147,
+        0.6876,
+        0.6595,
+        0.6288,
+        0.5945,
+        0.5617,
+        0.5349,
+        0.5116,
+        0.4893,
+        0.4682,
+        0.4491,
+        0.4308
+      ],
+      "val_history": [
+        0.8393,
+        0.7133,
+        0.6889,
+        0.6819,
+        0.6589,
+        0.6438,
+        0.6289,
+        0.6242,
+        0.6148,
+        0.6075,
+        0.6043,
+        0.6021,
+        0.6009,
+        0.5958,
+        0.5941
+      ]
+    },
+    "End-to-End DNN (Tuned)": {
+      "type": "Neural Hybrid (Tuned)",
+      "test_rmse": 0.6066,
+      "train_history": [
+        2.9062,
+        1.0253,
+        0.8874,
+        0.8143,
+        0.7637,
+        0.7217,
+        0.6846,
+        0.6509,
+        0.6237,
+        0.6007,
+        0.5834,
+        0.5709,
+        0.5579,
+        0.5499,
+        0.5405,
+        0.5319,
+        0.5244,
+        0.5145,
+        0.5018,
+        0.4885
+      ],
+      "val_history": [
+        0.909,
+        0.7248,
+        0.6804,
+        0.6648,
+        0.64,
+        0.6436,
+        0.6408,
+        0.6267,
+        0.615,
+        0.6136,
+        0.6082,
+        0.6086,
+        0.6077,
+        0.6135,
+        0.6171,
+        0.6035,
+        0.5995,
+        0.6218,
+        0.6173,
+        0.6025
+      ]
+    },
+    "Neural FM": {
+      "type": "Neural Factorization Machine",
+      "test_rmse": 0.6813,
+      "train_history": [
+        3.2568,
+        1.4734,
+        0.9298,
+        0.7256,
+        0.6217,
+        0.5731,
+        0.5463,
+        0.5288,
+        0.5133,
+        0.5022,
+        0.4945,
+        0.4809,
+        0.4749,
+        0.4682,
+        0.459
+      ],
+      "val_history": [
+        1.8977,
+        1.0246,
+        0.8015,
+        0.7406,
+        0.7214,
+        0.7246,
+        0.7174,
+        0.7083,
+        0.6987,
+        0.7068,
+        0.6936,
+        0.7016,
+        0.6964,
+        0.6853,
+        0.6801
+      ]
+    },
+    "Ensemble (XGB + DNN)": {
+      "type": "Simple Average Ensemble",
+      "components": [
+        "XGBoost Hybrid",
+        "End-to-End DNN (Tuned)"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "test_rmse": 0.5408
+    }
+  }
+}

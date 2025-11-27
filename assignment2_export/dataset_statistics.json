@@ -1,0 +1,56 @@
+{
+  "original_size": 568454,
+  "after_5core": 174190,
+  "retention_rate": 30.64,
+  "n_users": 17642,
+  "n_items": 5000,
+  "train_size": 121933,
+  "val_size": 26128,
+  "test_size": 26129,
+  "rating_distribution": {
+    "1": 12519,
+    "2": 9586,
+    "3": 16462,
+    "4": 30011,
+    "5": 105612
+  },
+  "mean_rating": 4.1861,
+  "std_rating": 1.2382,
+  "time_range": {
+    "start_year": 2000,
+    "end_year": 2012
+  },
+  "sparsity": 99.8025,
+  "feature_stats": {
+    "sentiment": {
+      "mean": 0.6814,
+      "std": 0.4485,
+      "min": -0.9974,
+      "max": 0.9999
+    },
+    "log_length": {
+      "mean": 5.8819,
+      "std": 0.7811,
+      "min": 3.5264,
+      "max": 9.9716
+    },
+    "days_active": {
+      "mean": 3813.3649,
+      "std": 536.0193,
+      "min": 0,
+      "max": 4461
+    },
+    "text_length": {
+      "mean": 496.235,
+      "std": 502.6112,
+      "min": 33,
+      "max": 21409
+    },
+    "word_count": {
+      "mean": 90.9811,
+      "std": 88.9822,
+      "min": 7,
+      "max": 3432
+    }
+  }
+}
